@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0b">
+    <title>English Words – Тренажер слів</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. ГОЛОВНЕ МЕНЮ -->
+    <div id="menu-screen" class="screen active">
+        <header class="app-header">
+            <div style="width: 36px;"></div>
+            <h1>English Words</h1>
+            <button id="btn-theme-toggle" class="icon-btn" title="Змінити тему">☀️</button>
+        </header>
+        <main class="categories-grid" id="main-grid">
+            <!-- Категорії генеруються через JS -->
+        </main>
+    </div>
+
+    <!-- 1.5. ЕКРАН ПІДТЕМ -->
+    <div id="submenu-screen" class="screen hidden">
+        <header class="quiz-header">
+            <button id="btn-back-main" class="back-btn">←</button>
+            <h2 id="submenu-title">Підтеми</h2>
+            <button id="btn-theme-toggle-sub" class="icon-btn" title="Змінити тему">☀️</button>
+        </header>
+        <main class="categories-grid" id="submenu-grid">
+            <!-- Підтеми генеруються через JS -->
+        </main>
+    </div>
+
+    <!-- 2. ЕКРАН ВІКТОРИНИ -->
+    <div id="quiz-screen" class="screen hidden">
+        <header class="quiz-header">
+            <button id="btn-back-submenu" class="back-btn">←</button>
+            <h2 id="question-counter">Питання 1 (20)</h2>
+            <button id="btn-speak" class="icon-btn sound-icon" title="Озвучити слово">🔊</button>
+        </header>
+
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="lives-box">
+                <span class="stat-label">Спроби</span>
+                <div id="lives-container">
+                    <span class="star active">★</span><span class="star active">★</span><span class="star active">★</span>
+                </div>
+            </div>
+            <div class="timer-box"><div class="timer" id="timer-display">10:00</div></div>
+            <div class="record-box">
+                <span class="stat-label">Рекорд</span>
+                <div id="record-score" class="record-val">0</div>
+            </div>
+        </div>
+
+        <main class="question-container">
+            <div class="question-box" id="question-box" title="Натисни, щоб озвучити">
+                <p id="question-text">Завантаження...</p>
+                <span class="speak-hint">🔊 натисни на слово, щоб почути вимову</span>
+            </div>
+            <div class="options-container" id="options-container"></div>
+        </main>
+
+        <div class="action-panel hidden" id="action-panel">
+            <p id="result-message" class="result-msg"></p>
+            <p id="correct-answer-text" class="correct-ans hidden"></p>
+            <div class="action-buttons">
+                <button id="btn-explain" class="btn-outline">Пояснення</button>
+                <button id="btn-next" class="btn-solid">Далі</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. МОДАЛКА ПОЯСНЕННЯ -->
+    <div id="explanation-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header"><h3>Довідка:</h3></div>
+            <div class="modal-body"><p id="explanation-text"></p></div>
+        </div>
+    </div>
+
+    <!-- 4. ЕКРАН РЕЗУЛЬТАТІВ -->
+    <div id="result-screen" class="screen hidden">
+        <div class="result-box">
+            <h2>Тест завершено</h2>
+            <div class="result-stars" id="result-stars">★★★</div>
+            <p class="quote">Успіх – це сума малих зусиль!</p>
+            <div class="cup-icon">🏆</div>
+            <div class="stats-list">
+                <p>Результат: <span id="current-score">0</span></p>
+                <p>Найкращий: <span id="best-score">0</span></p>
+                <p>Час: <span id="time-spent">0 хв. 0 с.</span></p>
+            </div>
+            <button id="btn-close-result" class="btn-solid">ЗАКРИТИ</button>
+        </div>
+    </div>
+
+    <!-- Окремі файли слів (44 файли по 50 слів = 2200 слів) -->
+    <script src="data/evi_linking_p1.js"></script>
+    <script src="data/evi_linking_p2.js"></script>
+    <script src="data/evi_verbs_p1.js"></script>
+    <script src="data/evi_verbs_p2.js"></script>
+    <script src="data/evi_phrasal_p1.js"></script>
+    <script src="data/evi_phrasal_p2.js"></script>
+    <script src="data/evi_adjectives_p1.js"></script>
+    <script src="data/evi_adjectives_p2.js"></script>
+    <script src="data/evi_make_do_p1.js"></script>
+    <script src="data/evi_make_do_p2.js"></script>
+    <script src="data/evi_prepositions_p1.js"></script>
+    <script src="data/evi_prepositions_p2.js"></script>
+    <script src="data/evi_adverbs_p1.js"></script>
+    <script src="data/evi_adverbs_p2.js"></script>
+    <script src="data/it_security_p1.js"></script>
+    <script src="data/it_security_p2.js"></script>
+    <script src="data/it_networking_p1.js"></script>
+    <script src="data/it_networking_p2.js"></script>
+    <script src="data/it_dev_p1.js"></script>
+    <script src="data/it_dev_p2.js"></script>
+    <script src="data/maritime_nav_p1.js"></script>
+    <script src="data/maritime_nav_p2.js"></script>
+    <script src="data/maritime_safety_p1.js"></script>
+    <script src="data/maritime_safety_p2.js"></script>
+    <script src="data/maritime_comm_p1.js"></script>
+    <script src="data/maritime_comm_p2.js"></script>
+    <script src="data/logistics_storage_p1.js"></script>
+    <script src="data/logistics_storage_p2.js"></script>
+    <script src="data/logistics_shipping_p1.js"></script>
+    <script src="data/logistics_shipping_p2.js"></script>
+    <script src="data/marketing_metrics_p1.js"></script>
+    <script src="data/marketing_metrics_p2.js"></script>
+    <script src="data/marketing_funnels_p1.js"></script>
+    <script src="data/marketing_funnels_p2.js"></script>
+    <script src="data/relocation_housing_p1.js"></script>
+    <script src="data/relocation_housing_p2.js"></script>
+    <script src="data/relocation_legal_p1.js"></script>
+    <script src="data/relocation_legal_p2.js"></script>
+    <script src="data/lifestyle_apparel_p1.js"></script>
+    <script src="data/lifestyle_apparel_p2.js"></script>
+    <script src="data/lifestyle_sports_p1.js"></script>
+    <script src="data/lifestyle_sports_p2.js"></script>
+    <script src="data/lifestyle_football_p1.js"></script>
+    <script src="data/lifestyle_football_p2.js"></script>
+
+    <!-- Реєстр категорій та основна логіка -->
+    <script src="registry.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
